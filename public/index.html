@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Notes App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Notes</h1>
+
+        <div class="note-form">
+            <input id="title" placeholder="Note title..." />
+            <textarea id="content" placeholder="Write your note..."></textarea>
+            <button onclick="createNote()">Add Note</button>
+        </div>
+
+        <h2>Your Notes</h2>
+        <div id="notes"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
