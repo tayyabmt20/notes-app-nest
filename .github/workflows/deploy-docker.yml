@@ -1,0 +1,25 @@
+name: Deploy to Docker (Self-Hosted)
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t notes-app .
+
+      - name: Stop previous container
+        run: docker stop notes-app || true
+
+      - name: Remove old container
+        run: docker rm notes-app || true
+
+      - name: Run new container
+        run: docker run -d --name notes-app -p 3000:3000 notes-app
