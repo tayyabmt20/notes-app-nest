@@ -1,0 +1,32 @@
+name: Self-Hosted Deployment
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  deploy:
+    runs-on: self-hosted   # <- this tells GitHub to use YOUR WSL runner
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build the Nest app
+        run: npm run build
+
+      - name: Restart app using PM2 (optional)
+        run: |
+          if ! command -v pm2 >/dev/null; then
+            sudo npm install -g pm2
+          fi
+          pm2 stop notes-app || true
+          pm2 start dist/main.js --name notes-app
